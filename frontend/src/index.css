@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+:root {
+  --ms-primary: #123D2B;
+  --ms-secondary: #23834B;
+  --ms-accent: #B9DBA5;
+  --ms-highlight: #F4B942;
+  --ms-bg: #F5F7F1;
+  --ms-card: #FFFFFF;
+  --ms-text: #18251C;
+  --ms-text-secondary: #657367;
+  --ms-error: #D64545;
+  --ms-success: #218653;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--ms-bg);
+  color: var(--ms-text);
+}
+
+h1, h2, h3, .font-heading {
+  font-family: 'Poppins', 'Inter', system-ui, sans-serif;
+}
+
+/* WCAG 2.2 AA visible focus indicator */
+*:focus-visible {
+  outline: 3px solid #F4B942;
+  outline-offset: 2px;
+}
+
+.ms-card {
+  background-color: #FFFFFF;
+  border-radius: 1rem;
+  border: 1px solid #E3E9DC;
+  box-shadow: 0 2px 10px rgba(18, 61, 43, 0.05);
+}
+
+.ms-btn-primary {
+  background-color: #123D2B;
+  color: #FFFFFF;
+  font-weight: 600;
+  border-radius: 0.75rem;
+  min-height: 44px;
+  padding: 0.625rem 1.25rem;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+.ms-btn-primary:hover:not(:disabled) {
+  background-color: #23834B;
+}
+.ms-btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.ms-btn-secondary {
+  background-color: #FFFFFF;
+  color: #123D2B;
+  border: 1.5px solid #123D2B;
+  font-weight: 600;
+  border-radius: 0.75rem;
+  min-height: 44px;
+  padding: 0.625rem 1.25rem;
+  transition: background-color 150ms ease;
+}
+.ms-btn-secondary:hover:not(:disabled) {
+  background-color: #F5F7F1;
+}
+
+.ms-input {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 0.75rem;
+  border: 1.5px solid #CED8C5;
+  background-color: #FFFFFF;
+  padding: 0.5rem 0.875rem;
+  color: #18251C;
+  font-size: 0.95rem;
+}
+.ms-input:focus {
+  border-color: #23834B;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: #123D2B;
+  color: #FFFFFF;
+  padding: 0.75rem 1.25rem;
+  font-weight: 600;
+  border-radius: 0 0 0.5rem 0;
+}
+.skip-link:focus {
+  left: 0;
+}
