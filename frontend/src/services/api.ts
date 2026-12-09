@@ -1,4 +1,5 @@
-const API_BASE = '/api';
+const RAW_BACKEND = (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/+$/, '');
+const API_BASE = RAW_BACKEND ? `${RAW_BACKEND}/api` : '/api';
 const inFlightGets = new Map<string, Promise<unknown>>();
 
 export function getStoredToken(): string | null {

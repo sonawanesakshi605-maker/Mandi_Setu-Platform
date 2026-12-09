@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "MANDISETU Backend API - Transparent Markets & Collective Selling for Farmers",
   "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
   "scripts": {
     "dev": "node --experimental-sqlite --watch src/server.js",
     "start": "node --experimental-sqlite src/server.js",

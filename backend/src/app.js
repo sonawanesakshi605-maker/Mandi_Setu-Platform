@@ -21,9 +21,13 @@ export function createApp({ dbPath } = {}) {
 
   const app = express();
   app.use(helmet());
+  const allowedOrigins = process.env.FRONTEND_URL
+    ? process.env.FRONTEND_URL.split(',').map((o) => o.trim()).filter(Boolean)
+    : ['http://localhost:5173', 'http://127.0.0.1:5173'];
+
   app.use(
     cors({
-      origin: process.env.FRONTEND_URL || ['http://localhost:5173', 'http://127.0.0.1:5173'],
+      origin: allowedOrigins,
       credentials: true
     })
   );
@@ -49,6 +53,31 @@ export function createApp({ dbPath } = {}) {
         mapsConfigured: Boolean(process.env.MAPS_API_KEY),
         databaseConfigured: Boolean(process.env.DATABASE_URL)
       }
+    });
+  });
+
+  app.get('/api/docs', (_req, res) => {
+    res.json({
+      service: 'MANDISETU REST API',
+      version: '1.0.0',
+      endpoints: [
+        'GET /api/health',
+        'POST /api/auth/register',
+        'POST /api/auth/login',
+        'GET /api/markets/prices',
+        'GET /api/markets/history',
+        'GET /api/markets/nearby',
+        'POST /api/markets/compare',
+        'POST /api/ai/assist',
+        'GET /api/fpo',
+        'POST /api/fpo',
+        'GET /api/buyers',
+        'GET /api/orders',
+        'GET /api/dashboard/farmer',
+        'GET /api/dashboard/weather',
+        'GET /api/admin/overview',
+        'GET /api/images/search'
+      ]
     });
   });
 

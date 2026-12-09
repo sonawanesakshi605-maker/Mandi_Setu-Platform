@@ -22,8 +22,10 @@ export function RealtimeProvider({ children }: { children: React.ReactNode }) {
       return;
     }
 
-    const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-    const wsUrl = `${proto}//${window.location.host}/ws`;
+    const rawBackend = (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/+$/, '');
+    const wsUrl = rawBackend
+      ? `${rawBackend.replace(/^http/, 'ws')}/ws`
+      : `${window.location.protocol === 'https:' ? 'wss:' : 'ws:'}//${window.location.host}/ws`;
     let ws: WebSocket | null = null;
 
     const connect = () => {
